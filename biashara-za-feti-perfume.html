@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BIASHARA ZA FETI PERFUME — Haute Parfumerie & Scent Atelier</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,700&family=Marcellus&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Marcellus"', 'Georgia', 'serif'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Outfit"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            indigo: {
+              950: '#070617',
+              900: '#0D0B2B',
+              800: '#161347',
+              700: '#231E73',
+              600: '#352DA8',
+              500: '#4F46E5',
+              400: '#818CF8',
+            },
+            gold: {
+              100: '#FFFBEB',
+              200: '#FDE68A',
+              300: '#F6C84C',
+              400: '#E5B32E',
+              500: '#C89214',
+              600: '#9A6B08',
+            },
+            ivory: {
+              50: '#FAF9FF',
+              100: '#F0EEFF',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =====================================================================
+       BIASHARA ZA FETI PERFUME — INDIGO & LUMINOUS GOLD
+       100% FRESH ATELIER-DOCK LAYOUT & MOTION SYSTEM:
+       1. Dove Flying & Landing on Perfume Set Preloader (NO load bar)
+       2. Morphing Golden Seal Emblem Logo (orbital refraction + pulse)
+       3. Iris-Curtain Page Transition
+       4. Normal/Clean Tap Feedback + Over-the-Top Hover/Transition Motion
+       5. Colorful Social Buttons: WhatsApp, Facebook, Instagram, TikTok, X
+       6. Special Scent-Realm Switcher (shifts UI/UX accent & curation)
+       7. Responsive on Phone, Laptop & Mobile "Desktop Site" mode
+       ===================================================================== */
+    :root {
+      --ease-silk: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --bg: #F6F5FF;
+      --surface: rgba(255, 255, 255, 0.88);
+      --ink: #0D0B2B;
+      --muted: #464373;
+      --border: rgba(53, 45, 168, 0.22);
+      --accent: #C89214;
+    }
+
+    html.dark {
+      --bg: #070617;
+      --surface: rgba(16, 13, 48, 0.84);
+      --ink: #F8F7FF;
+      --muted: #B6B2E6;
+      --border: rgba(246, 200, 76, 0.28);
+      --accent: #F6C84C;
+    }
+
+    body[data-realm="oud"]    { --accent: #E5B32E; }
+    body[data-realm="floral"] { --accent: #F472B6; }
+    body[data-realm="amber"]  { --accent: #FB923C; }
+    body[data-realm="aqua"]   { --accent: #38BDF8; }
+
+    * { box-sizing: border-box; }
+    html, body { max-width: 100%; overflow-x: hidden; }
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      transition: background-color 0.5s var(--ease-silk), color 0.5s var(--ease-silk);
+    }
+
+    .indigo-atelier {
+      background:
+        radial-gradient(circle at 12% 14%, rgba(79, 70, 229, 0.26) 0%, transparent 45%),
+        radial-gradient(circle at 88% 18%, rgba(246, 200, 76, 0.22) 0%, transparent 42%),
+        radial-gradient(circle at 50% 95%, rgba(35, 30, 115, 0.45) 0%, transparent 55%);
+    }
+
+    .feti-glass {
+      background: var(--surface);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      transition: transform 0.45s var(--ease-spring), border-color 0.35s ease, box-shadow 0.45s var(--ease-silk);
+    }
+
+    .gold-shimmer {
+      background: linear-gradient(115deg, #9A6B08 0%, #FDE68A 28%, #FFFBEB 50%, #E5B32E 72%, #9A6B08 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: goldFlow 4.2s linear infinite;
+    }
+    @keyframes goldFlow { to { background-position: 220% center; } }
+
+    /* Top Scroll Aura */
+    #feti-progress {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3px; width: 0%;
+      z-index: 9800;
+      background: linear-gradient(90deg, #4F46E5, #F6C84C, #FFFBEB);
+      box-shadow: 0 0 16px rgba(246, 200, 76, 0.9);
+    }
+
+    /* ---------- 1. DOVE FLYING & LANDING ON PERFUME SET PRELOADER (NO BAR) ---------- */
+    #dove-preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at 50% 35%, #161347 0%, #070617 75%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: opacity 0.85s var(--ease-silk), transform 1.05s var(--ease-silk), visibility 0.85s ease;
+    }
+    #dove-preloader.open {
+      opacity: 0;
+      transform: scale(1.16);
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .dove-flight {
+      transform-origin: 170px 92px;
+      animation: doveGlideLand 2.4s var(--ease-silk) forwards;
+    }
+    @keyframes doveGlideLand {
+      0%   { transform: translate(-155px, -110px) rotate(-14deg) scale(0.78); opacity: 0.2; }
+      45%  { transform: translate(-24px, -34px) rotate(4deg) scale(1.06); opacity: 1; }
+      78%  { transform: translate(6px, 2px) rotate(-4deg) scale(1.02); opacity: 1; }
+      100% { transform: translate(0px, 0px) rotate(0deg) scale(1); opacity: 1; }
+    }
+    .wing-left {
+      transform-origin: 168px 82px;
+      animation: flapL 0.42s ease-in-out 5 alternate;
+    }
+    .wing-right {
+      transform-origin: 174px 82px;
+      animation: flapR 0.42s ease-in-out 5 alternate;
+    }
+    @keyframes flapL { from { transform: rotate(16deg); } to { transform: rotate(-28deg); } }
+    @keyframes flapR { from { transform: rotate(-16deg); } to { transform: rotate(28deg); } }
+    .perfume-set-glow {
+      animation: setPulse 2.4s ease-in-out infinite;
+    }
+    @keyframes setPulse {
+      0%, 100% { filter: drop-shadow(0 0 10px rgba(246, 200, 76, 0.35)); }
+      75%, 100% { filter: drop-shadow(0 0 28px rgba(246, 200, 76, 0.85)); }
+    }
+
+    /* ---------- 2. ANIMATED BRAND LOGO ---------- */
+    .feti-orbit {
+      animation: orbitSpin 9s linear infinite;
+      transform-origin: center;
+    }
+    @keyframes orbitSpin { to { transform: rotate(360deg); } }
+    .feti-core {
+      animation: coreShimmer 3.2s ease-in-out infinite;
+    }
+    @keyframes coreShimmer {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 10px rgba(246,200,76,0.35); }
+      50%      { transform: scale(1.07); box-shadow: 0 0 22px rgba(246,200,76,0.85); }
+    }
+
+    /* ---------- 3. IRIS / EXPANDING GOLDEN RING PAGE TRANSITION ---------- */
+    #iris-wipe {
+      position: fixed;
+      inset: 0;
+      z-index: 9400;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, #E5B32E 0%, #231E73 48%, #070617 100%);
+      clip-path: circle(0% at 50% 50%);
+      transition: clip-path 0.62s var(--ease-silk);
+    }
+    #iris-wipe.active { clip-path: circle(150% at 50% 50%); }
+
+    .f-view { display: none; }
+    .f-view.active {
+      display: block;
+      animation: atelierArrive 0.72s var(--ease-silk) forwards;
+    }
+    @keyframes atelierArrive {
+      from { opacity: 0; transform: translateY(26px) scale(0.985); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ---------- 4. NORMAL TAP + OVER-THE-TOP HOVER & TRANSITIONS ---------- */
+    .f-btn {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.35s var(--ease-spring), box-shadow 0.35s ease, filter 0.25s ease;
+    }
+    .f-btn::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: conic-gradient(from 0deg, transparent, rgba(255,251,235,0.45), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s ease, transform 0.9s linear;
+    }
+    .f-btn:hover { transform: translateY(-4px) scale(1.045); box-shadow: 0 16px 34px -10px rgba(246, 200, 76, 0.45); }
+    .f-btn:hover::before { opacity: 1; transform: rotate(180deg); }
+    .f-btn:active { transform: scale(0.97); } /* Normal, clean tap feedback */
+
+    /* Colorful Social Buttons (WhatsApp, Facebook, Instagram, TikTok, X) */
+    .soc-wa { background: linear-gradient(135deg, #25D366, #075E54); color: #fff; }
+    .soc-fb { background: linear-gradient(135deg, #1877F2, #0C4AA6); color: #fff; }
+    .soc-ig { background: linear-gradient(135deg, #F58529, #DD2A7B 55%, #515BD4); color: #fff; }
+    .soc-tt { background: #09090D; color: #fff; border: 1.5px solid #25F4EE; box-shadow: -3px 0 14px rgba(37,244,238,0.45), 3px 0 14px rgba(254,44,85,0.45); }
+    .soc-x  { background: #0B0F1A; color: #fff; border: 1.5px solid #F6C84C; }
+
+    /* ---------- 5. SCROLL REVEALS & CARDS ---------- */
+    .rev-rise { opacity: 0; transform: translateY(38px); transition: all 0.85s var(--ease-silk); }
+    .rev-slide { opacity: 0; transform: translateX(-36px); transition: all 0.85s var(--ease-silk); }
+    .rev-zoom { opacity: 0; transform: scale(0.9); transition: all 0.8s var(--ease-spring); }
+    .shown { opacity: 1 !important; transform: translate(0,0) scale(1) !important; }
+
+    .scent-card { transition: transform 0.42s var(--ease-spring), border-color 0.3s ease, box-shadow 0.42s var(--ease-silk); }
+    .scent-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      border-color: #F6C84C;
+      box-shadow: 0 26px 52px -14px rgba(79, 70, 229, 0.45), 0 0 28px -8px rgba(246, 200, 76, 0.45);
+    }
+    .scent-card img { transition: transform 0.75s var(--ease-silk); }
+    .scent-card:hover img { transform: scale(1.1); }
+
+    .marquee-track { display: flex; width: max-content; animation: fetiMarquee 28s linear infinite; }
+    .marquee-track:hover { animation-play-state: paused; }
+    @keyframes fetiMarquee { to { transform: translateX(-50%); } }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body data-realm="gold" class="antialiased selection:bg-gold-400 selection:text-indigo-950">
+
+  <div id="feti-progress"></div>
+
+  <!-- =====================================================================
+       1. DOVE FLYING & LANDING ON PERFUME SET PRELOADER (NO LOAD BAR)
+       ===================================================================== -->
+  <div id="dove-preloader" aria-label="Loading Biashara za Feti Perfume">
+    <div class="text-center px-6">
+      <svg class="w-80 sm:w-96 h-56 mx-auto perfume-set-glow" viewBox="0 0 340 210" fill="none">
+        <!-- Indigo Halo -->
+        <circle cx="170" cy="128" r="76" fill="#4F46E5" fill-opacity="0.16"/>
+
+        <!-- Luxury Perfume Set (Flacon + Atomizer + Golden Tray) -->
+        <g>
+          <rect x="82" y="164" width="176" height="12" rx="6" fill="url(#goldTray)"/>
+          <!-- Left Flacon -->
+          <rect x="108" y="114" width="38" height="50" rx="10" fill="#161347" stroke="#F6C84C" stroke-width="2"/>
+          <rect x="120" y="100" width="14" height="14" rx="3" fill="#FDE68A"/>
+          <!-- Center Hero Flacon -->
+          <rect x="152" y="102" width="44" height="62" rx="13" fill="#231E73" stroke="#FFFBEB" stroke-width="2.2"/>
+          <rect x="166" y="84" width="16" height="18" rx="4" fill="#E5B32E"/>
+          <!-- Right Oil Flacon -->
+          <rect x="202" y="120" width="34" height="44" rx="11" fill="#352DA8" stroke="#F6C84C" stroke-width="1.8"/>
+          <rect x="213" y="107" width="12" height="13" rx="5" fill="#FDE68A"/>
+        </g>
+
+        <!-- White & Gold Dove Flying In & Landing on the Center Flacon -->
+        <g class="dove-flight">
+          <g class="wing-left">
+            <path d="M168 82C142 54 114 52 94 66C116 74 142 82 168 86Z" fill="#FFFBEB" stroke="#F6C84C" stroke-width="1.4"/>
+          </g>
+          <g class="wing-right">
+            <path d="M174 82C200 54 228 52 248 66C226 74 200 82 174 86Z" fill="#FDE68A" stroke="#C89214" stroke-width="1.4"/>
+          </g>
+          <path d="M154 88C164 80 180 80 190 88L198 94L184 96C174 100 162 98 154 88Z" fill="#FFFBEB"/>
+          <path d="M196 90L206 92L197 95Z" fill="#E5B32E"/>
+        </g>
+
+        <defs>
+          <linearGradient id="goldTray" x1="82" y1="164" x2="258" y2="176">
+            <stop stop-color="#9A6B08"/><stop offset="0.5" stop-color="#FFFBEB"/><stop offset="1" stop-color="#C89214"/>
+          </linearGradient>
+        </defs>
+      </svg>
+
+      <h1 class="font-display text-2xl sm:text-4xl tracking-[0.22em] gold-shimmer uppercase">Biashara za Feti Perfume</h1>
+      <p class="font-serif italic text-lg text-ivory-100/85 mt-1">Haute Parfumerie • Indigo & Gold Atelier</p>
+    </div>
+  </div>
+
+  <!-- IRIS TRANSITION OVERLAY -->
+  <div id="iris-wipe" class="flex items-center justify-center">
+    <p id="iris-label" class="font-display text-3xl sm:text-5xl tracking-[0.26em] text-gold-100 uppercase"></p>
+  </div>
+
+  <!-- =====================================================================
+       2. TOP BAR + SIGNATURE CONTROLS (Works on Phone, PC & Desktop Mode)
+       ===================================================================== -->
+  <header class="fixed top-0 inset-x-0 z-50 px-3 sm:px-6 pt-3">
+    <nav class="max-w-7xl mx-auto feti-glass rounded-2xl px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2 shadow-2xl">
+      <button type="button" onclick="switchView('home')" class="f-btn flex items-center gap-3 text-left shrink-0">
+        <!-- Animated Logo Slot (Replace via FETI_CONFIG.logoUrl) -->
+        <div id="feti-logo" class="relative w-11 h-11 flex items-center justify-center">
+          <svg class="feti-orbit absolute inset-0 w-full h-full" viewBox="0 0 56 56" fill="none">
+            <circle cx="28" cy="28" r="25" stroke="#F6C84C" stroke-width="1.5" stroke-dasharray="8 6"/>
+            <circle cx="28" cy="3" r="2.6" fill="#FFFBEB"/>
+          </svg>
+          <div class="feti-core w-8 h-8 rounded-full bg-gradient-to-br from-indigo-700 to-indigo-950 border border-gold-300 flex items-center justify-center">
+            <span class="font-display text-base gold-shimmer">F</span>
+          </div>
+        </div>
+        <div class="leading-tight">
+          <span class="font-display text-sm sm:text-lg tracking-[0.12em] gold-shimmer block">BIASHARA ZA FETI</span>
+          <span class="text-[9px] font-bold uppercase tracking-[0.3em] text-indigo-600 dark:text-gold-200 block">Perfume House</span>
+        </div>
+      </button>
+
+      <!-- Desktop Tabs -->
+      <div class="hidden lg:flex items-center gap-5 text-xs font-bold uppercase tracking-[0.18em]">
+        <button type="button" onclick="switchView('home')" data-i18n="n_home" class="hover:text-gold-400">Home</button>
+        <button type="button" onclick="switchView('gallery')" data-i18n="n_gallery" class="hover:text-gold-400">Gallery</button>
+        <button type="button" onclick="switchView('about')" data-i18n="n_about" class="hover:text-gold-400">About</button>
+        <button type="button" onclick="switchView('testimonials')" data-i18n="n_test" class="hover:text-gold-400">Testimonials</button>
+        <button type="button" onclick="switchView('contact')" data-i18n="n_contact" class="hover:text-gold-400">Contacts</button>
+      </div>
+
+      <!-- Signature Toggles + Bag + Hamburger -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="f-lang" type="button" class="f-btn px-2.5 py-1.5 rounded-xl bg-gold-400/20 border border-gold-400/60 text-xs font-extrabold">EN</button>
+        <button id="f-theme" type="button" aria-label="Theme" class="f-btn p-2 rounded-xl border border-indigo-500/40 bg-indigo-500/15 text-indigo-600 dark:text-gold-300">
+          <svg class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <button id="f-bag-open" type="button" class="f-btn flex items-center gap-1 px-3 py-2 rounded-xl bg-gradient-to-r from-gold-600 via-gold-400 to-gold-200 text-indigo-950 text-xs font-extrabold">
+          <span>✦</span><span id="f-bag-count">0</span>
+        </button>
+        <button id="f-ham-open" type="button" aria-label="Menu" class="f-btn p-2 rounded-xl bg-indigo-700 text-gold-200 border border-gold-400/50">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h12"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- =====================================================================
+       3. SIGNATURE HAMBURGER MENU (FULLER & UNIQUE)
+       ===================================================================== -->
+  <div id="f-ham-ov" class="fixed inset-0 z-[90] hidden bg-indigo-950/80 backdrop-blur-sm"></div>
+  <aside id="f-ham-drawer" class="fixed top-0 right-0 bottom-0 z-[95] w-80 max-w-[90vw] bg-ivory-50 dark:bg-indigo-950 border-l border-gold-400/45 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b border-gold-400/25 flex items-center justify-between">
+      <div>
+        <p class="font-display text-lg gold-shimmer">BIASHARA ZA FETI</p>
+        <p class="text-[10px] font-bold uppercase tracking-[0.28em] text-indigo-600 dark:text-gold-200">Atelier Menu</p>
+      </div>
+      <button id="f-ham-close" type="button" class="f-btn w-9 h-9 rounded-xl bg-indigo-800 text-gold-300 font-bold">✕</button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-5 space-y-2.5">
+      <button type="button" onclick="switchView('home');closeFH()" class="f-btn w-full text-left px-4 py-3 rounded-2xl bg-gradient-to-r from-indigo-700 to-indigo-600 text-white font-display text-sm flex justify-between"><span data-i18n="n_home">Home (Long Scroll)</span><span>✦</span></button>
+      <button type="button" onclick="switchView('gallery');closeFH()" class="f-btn w-full text-left px-4 py-3 rounded-2xl feti-glass font-display text-sm flex justify-between"><span data-i18n="n_gallery">Gallery Vault</span><span>→</span></button>
+      <button type="button" onclick="switchView('about');closeFH()" class="f-btn w-full text-left px-4 py-3 rounded-2xl feti-glass font-display text-sm flex justify-between"><span data-i18n="n_about">About & Craft</span><span>→</span></button>
+      <button type="button" onclick="switchView('testimonials');closeFH()" class="f-btn w-full text-left px-4 py-3 rounded-2xl feti-glass font-display text-sm flex justify-between"><span data-i18n="n_test">Testimonials</span><span>→</span></button>
+      <button type="button" onclick="switchView('contact');closeFH()" class="f-btn w-full text-left px-4 py-3 rounded-2xl feti-glass font-display text-sm flex justify-between"><span data-i18n="n_contact">Contacts & Concierge</span><span>→</span></button>
+
+      <div class="pt-4 grid grid-cols-2 gap-2">
+        <button type="button" onclick="toggleFLang()" class="f-btn py-2.5 rounded-xl bg-gold-400/20 border border-gold-400/50 text-xs font-bold" data-i18n="sw_lang">Kiswahili / EN</button>
+        <button type="button" onclick="toggleFTheme()" class="f-btn py-2.5 rounded-xl feti-glass text-xs font-bold" data-i18n="sw_theme">Dark / Light</button>
+      </div>
+    </div>
+
+    <div class="p-4 border-t border-gold-400/25 grid grid-cols-2 gap-2">
+      <button type="button" onclick="openFWA(T[lang].wa_msg)" class="f-btn soc-wa py-2 rounded-xl text-xs font-bold">WhatsApp</button>
+      <a id="d-fb" href="#contact" target="_blank" class="f-btn soc-fb py-2 rounded-xl text-xs font-bold text-center">Facebook</a>
+      <a id="d-ig" href="#contact" target="_blank" class="f-btn soc-ig py-2 rounded-xl text-xs font-bold text-center">Instagram</a>
+      <a id="d-tt" href="#contact" target="_blank" class="f-btn soc-tt py-2 rounded-xl text-xs font-bold text-center">TikTok</a>
+      <a id="d-x" href="#contact" target="_blank" class="f-btn soc-x col-span-2 py-2 rounded-xl text-xs font-bold text-center">X</a>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       4. MAIN VIEWS
+       ===================================================================== -->
+  <main class="min-h-screen">
+
+    <!-- ================= HOME: PACKED LONG SCROLL + SCENT REALM SWITCHER ================= -->
+    <div id="view-home" class="f-view active">
+      <section class="indigo-atelier pt-28 pb-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          <div class="feti-glass rounded-[2.2rem] p-7 sm:p-12 grid lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-5 rev-slide shown">
+              <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold-400/50 bg-gold-400/15 text-xs font-bold uppercase tracking-[0.22em] text-indigo-800 dark:text-gold-200" data-i18n="hero_badge">✦ Indigo & Gold Parfumerie</span>
+              <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl leading-[1.03]">
+                <span class="gold-shimmer">BIASHARA ZA FETI</span><br />
+                <span data-i18n="hero_sub_h">Perfume</span>
+              </h1>
+              <p class="font-serif italic text-xl sm:text-2xl opacity-90 max-w-xl" data-i18n="hero_p">Extrait de parfum, attar oils, incense mists, luxury gift sets, and signature sillage crafted to linger.</p>
+
+              <!-- Special Scent-Realm UI Switcher -->
+              <div class="flex flex-wrap gap-2 pt-1">
+                <button type="button" onclick="setRealm('gold')" class="f-btn px-3.5 py-1.5 rounded-full bg-gold-400 text-indigo-950 text-xs font-extrabold">✦ Royal Gold</button>
+                <button type="button" onclick="setRealm('oud')" class="f-btn px-3.5 py-1.5 rounded-full bg-indigo-700 text-gold-200 text-xs font-extrabold">◈ Oud Noir</button>
+                <button type="button" onclick="setRealm('floral')" class="f-btn px-3.5 py-1.5 rounded-full bg-pink-500 text-white text-xs font-extrabold">❀ Rose Velvet</button>
+                <button type="button" onclick="setRealm('amber')" class="f-btn px-3.5 py-1.5 rounded-full bg-amber-500 text-indigo-950 text-xs font-extrabold">☀ Amber Glow</button>
+                <button type="button" onclick="setRealm('aqua')" class="f-btn px-3.5 py-1.5 rounded-full bg-sky-500 text-white text-xs font-extrabold">≈ Ocean Mist</button>
+              </div>
+
+              <div class="flex flex-wrap gap-3 pt-1">
+                <a href="#feti-shelf" class="f-btn px-7 py-3.5 rounded-2xl bg-gradient-to-r from-gold-600 via-gold-400 to-gold-200 text-indigo-950 font-extrabold text-sm" data-i18n="hero_cta">Explore Fragrances ↓</a>
+                <button type="button" onclick="switchView('gallery')" class="f-btn px-6 py-3.5 rounded-2xl feti-glass font-bold text-sm" data-i18n="hero_gal">Gallery Vault →</button>
+              </div>
+
+              <!-- Colorful Social Row (WhatsApp, Facebook, Instagram, TikTok, X) -->
+              <div class="flex flex-wrap gap-2 pt-2">
+                <button type="button" onclick="openFWA(T[lang].wa_msg)" class="f-btn soc-wa px-4 py-2 rounded-xl text-xs font-bold">WhatsApp</button>
+                <a id="h-fb" href="#contact" target="_blank" class="f-btn soc-fb px-4 py-2 rounded-xl text-xs font-bold">Facebook</a>
+                <a id="h-ig" href="#contact" target="_blank" class="f-btn soc-ig px-4 py-2 rounded-xl text-xs font-bold">Instagram</a>
+                <a id="h-tt" href="#contact" target="_blank" class="f-btn soc-tt px-4 py-2 rounded-xl text-xs font-bold">TikTok</a>
+                <a id="h-x" href="#contact" target="_blank" class="f-btn soc-x px-4 py-2 rounded-xl text-xs font-bold">X</a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+              <div class="scent-card h-72 sm:h-80 rounded-[2rem] overflow-hidden border-2 border-gold-400/70 cursor-pointer" onclick="switchView('gallery')">
+                <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=85" alt="Perfume Flacon" class="w-full h-full object-cover"/>
+              </div>
+              <div class="scent-card h-72 sm:h-80 rounded-[2rem] overflow-hidden border-2 border-indigo-400/60 mt-6 cursor-pointer" onclick="switchView('gallery')">
+                <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=800&q=85" alt="Luxury Scent Set" class="w-full h-full object-cover"/>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MARQUEE -->
+      <div class="bg-gradient-to-r from-indigo-900 via-indigo-700 to-indigo-900 text-gold-200 border-y border-gold-400/45 py-3 overflow-hidden font-display text-xs sm:text-sm tracking-[0.26em] uppercase">
+        <div class="marquee-track flex gap-12">
+          <span>✦ Biashara za Feti Perfume</span><span>✦ Extrait de Parfum</span><span>✦ Attar Oils</span><span>✦ Discovery Sets</span><span>✦ Body Mists</span><span>✦ Oud & Amber</span>
+          <span>✦ Biashara za Feti Perfume</span><span>✦ Extrait de Parfum</span><span>✦ Attar Oils</span><span>✦ Discovery Sets</span><span>✦ Body Mists</span><span>✦ Oud & Amber</span>
+        </div>
+      </div>
+
+      <!-- LONG SCROLL CATALOG -->
+      <section id="feti-shelf" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 rev-rise">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-[0.28em] text-indigo-600 dark:text-gold-300" data-i18n="shelf_ey">Olfactory Library</p>
+              <h2 class="font-display text-3xl sm:text-5xl mt-1" data-i18n="shelf_t">Signature Perfumes & Sets</h2>
+            </div>
+            <div id="f-pills" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+          </div>
+          <div id="f-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+        </div>
+      </section>
+
+      <!-- NOTE PYRAMID BAND -->
+      <section class="py-20 indigo-atelier">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-6">
+          <div class="feti-glass rev-zoom p-8 rounded-3xl"><p class="font-display text-3xl gold-shimmer mb-2">Top</p><p class="text-sm opacity-85">Bergamot, saffron, neroli, and crisp pink pepper for an unforgettable opening.</p></div>
+          <div class="feti-glass rev-zoom p-8 rounded-3xl" style="transition-delay:90ms;"><p class="font-display text-3xl gold-shimmer mb-2">Heart</p><p class="text-sm opacity-85">Damask rose, iris butter, jasmine sambac, and warm incense smoke.</p></div>
+          <div class="feti-glass rev-zoom p-8 rounded-3xl" style="transition-delay:180ms;"><p class="font-display text-3xl gold-shimmer mb-2">Base</p><p class="text-sm opacity-85">Aged oud, golden amber, sandalwood, and velvety musk that lasts 12+ hours.</p></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= DEDICATED GALLERY (EXTRA PACKED IMAGES) ================= -->
+    <div id="view-gallery" class="f-view">
+      <section class="pt-28 pb-24 min-h-screen indigo-atelier">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <button type="button" onclick="switchView('home')" class="f-btn px-5 py-2.5 rounded-xl bg-gold-400 text-indigo-950 text-xs font-extrabold">← Return to Home</button>
+            <div class="flex gap-2">
+              <button type="button" onclick="switchView('about')" class="f-btn px-4 py-2 rounded-xl feti-glass text-xs font-bold">About →</button>
+              <button type="button" onclick="switchView('testimonials')" class="f-btn px-4 py-2 rounded-xl feti-glass text-xs font-bold">Testimonials →</button>
+              <button type="button" onclick="switchView('contact')" class="f-btn px-4 py-2 rounded-xl bg-indigo-700 text-gold-200 text-xs font-bold">Contacts →</button>
+            </div>
+          </div>
+          <h2 class="font-display text-4xl sm:text-6xl gold-shimmer" data-i18n="n_gallery">Gallery Vault</h2>
+          <div id="f-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= DEDICATED ABOUT ================= -->
+    <div id="view-about" class="f-view">
+      <section class="pt-28 pb-24 min-h-screen">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <button type="button" onclick="switchView('home')" class="f-btn px-5 py-2.5 rounded-xl bg-gold-400 text-indigo-950 text-xs font-extrabold">← Return to Home</button>
+            <button type="button" onclick="switchView('testimonials')" class="f-btn px-4 py-2 rounded-xl feti-glass text-xs font-bold">Testimonials →</button>
+          </div>
+          <div class="feti-glass rounded-[2.2rem] p-8 sm:p-12 grid md:grid-cols-2 gap-8 items-center">
+            <img src="https://images.unsplash.com/photo-1615634260167-c8cdede054de?auto=format&fit=crop&w=850&q=85" alt="Perfume Atelier" class="w-full h-80 object-cover rounded-2xl border border-gold-400/50"/>
+            <div class="space-y-4">
+              <h2 class="font-display text-4xl gold-shimmer" data-i18n="n_about">About Biashara za Feti</h2>
+              <p class="text-sm sm:text-base opacity-85 leading-relaxed">Biashara za Feti Perfume blends deep indigo poise with luminous gold craftsmanship—curating high-concentration extrait bottles, oils, and gift sets for collectors and everyday wearers.</p>
+              <div class="grid grid-cols-2 gap-3 pt-2">
+                <div class="p-4 rounded-2xl border border-gold-400/40 bg-gold-400/10"><p class="font-display text-2xl gold-shimmer">12h+</p><p class="text-xs font-bold mt-1">Longevity Focus</p></div>
+                <div class="p-4 rounded-2xl border border-indigo-400/40 bg-indigo-500/15"><p class="font-display text-2xl text-indigo-400">VIP</p><p class="text-xs font-bold mt-1">Scent Concierge</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= DEDICATED TESTIMONIALS (WITH PRODUCT IMAGES) ================= -->
+    <div id="view-testimonials" class="f-view">
+      <section class="pt-28 pb-24 min-h-screen indigo-atelier">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <button type="button" onclick="switchView('home')" class="f-btn px-5 py-2.5 rounded-xl bg-gold-400 text-indigo-950 text-xs font-extrabold">← Return to Home</button>
+            <button type="button" onclick="switchView('contact')" class="f-btn px-4 py-2 rounded-xl bg-indigo-700 text-gold-200 text-xs font-bold">Contacts →</button>
+          </div>
+          <h2 class="font-display text-4xl sm:text-6xl gold-shimmer" data-i18n="n_test">Collector Testimonials</h2>
+          <div id="f-test-grid" class="grid md:grid-cols-3 gap-6"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= DEDICATED CONTACTS (WITH SCENT VISUALS) ================= -->
+    <div id="view-contact" class="f-view">
+      <section class="pt-28 pb-24 min-h-screen">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <button type="button" onclick="switchView('home')" class="f-btn px-5 py-2.5 rounded-xl bg-gold-400 text-indigo-950 text-xs font-extrabold">← Return to Home</button>
+            <button type="button" onclick="switchView('gallery')" class="f-btn px-4 py-2 rounded-xl feti-glass text-xs font-bold">Gallery →</button>
+          </div>
+          <div class="feti-glass rounded-[2.2rem] p-8 sm:p-12 grid lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-5">
+              <h2 class="font-display text-4xl sm:text-5xl gold-shimmer" data-i18n="n_contact">Contacts & Concierge</h2>
+              <p class="opacity-85">Reach Biashara za Feti Perfume for wholesale packs, bridal scent trays, or custom orders across all 5 channels.</p>
+              <div class="flex flex-wrap gap-2.5 pt-2">
+                <button type="button" onclick="openFWA(T[lang].wa_msg)" class="f-btn soc-wa px-5 py-3 rounded-xl font-bold text-sm">WhatsApp</button>
+                <a id="c-fb" href="#contact" target="_blank" class="f-btn soc-fb px-5 py-3 rounded-xl font-bold text-sm">Facebook</a>
+                <a id="c-ig" href="#contact" target="_blank" class="f-btn soc-ig px-5 py-3 rounded-xl font-bold text-sm">Instagram</a>
+                <a id="c-tt" href="#contact" target="_blank" class="f-btn soc-tt px-5 py-3 rounded-xl font-bold text-sm">TikTok</a>
+                <a id="c-x" href="#contact" target="_blank" class="f-btn soc-x px-5 py-3 rounded-xl font-bold text-sm">X</a>
+              </div>
+            </div>
+            <div class="lg:col-span-5">
+              <img src="https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?auto=format&fit=crop&w=800&q=85" alt="Concierge Perfume Tray" class="w-full h-72 object-cover rounded-2xl border border-gold-400/50"/>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-indigo-950 text-ivory-50 border-t border-gold-400/40 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div>
+        <p class="font-display text-xl gold-shimmer tracking-[0.18em]">BIASHARA ZA FETI PERFUME</p>
+        <p class="text-xs opacity-70 mt-1">Indigo & Gold Parfumerie</p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" onclick="openFWA(T[lang].wa_msg)" class="f-btn soc-wa px-4 py-2 rounded-xl text-xs font-bold">WhatsApp</button>
+        <a id="f-fb" href="#contact" target="_blank" class="f-btn soc-fb px-4 py-2 rounded-xl text-xs font-bold">Facebook</a>
+        <a id="f-ig" href="#contact" target="_blank" class="f-btn soc-ig px-4 py-2 rounded-xl text-xs font-bold">Instagram</a>
+        <a id="f-tt" href="#contact" target="_blank" class="f-btn soc-tt px-4 py-2 rounded-xl text-xs font-bold">TikTok</a>
+        <a id="f-x" href="#contact" target="_blank" class="f-btn soc-x px-4 py-2 rounded-xl text-xs font-bold">X</a>
+      </div>
+      <p class="text-xs opacity-65">© <span id="yr"></span> Biashara za Feti Perfume</p>
+    </div>
+  </footer>
+
+  <!-- BAG DRAWER -->
+  <div id="f-bag-ov" class="fixed inset-0 z-[110] hidden bg-indigo-950/75 backdrop-blur-sm"></div>
+  <aside id="f-bag-drawer" class="fixed top-0 right-0 bottom-0 z-[120] w-full max-w-md bg-ivory-50 dark:bg-indigo-950 border-l border-gold-400/45 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b border-gold-400/25 flex items-center justify-between">
+      <h3 class="font-display text-xl gold-shimmer" data-i18n="bag_t">Scent Bag</h3>
+      <button id="f-bag-close" type="button" class="f-btn w-9 h-9 rounded-xl bg-indigo-800 text-gold-300 font-bold">✕</button>
+    </div>
+    <div id="f-bag-list" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+    <div class="p-5 border-t border-gold-400/25 space-y-3">
+      <div class="flex justify-between font-display text-lg">
+        <span data-i18n="total">Total</span><span id="f-bag-total" class="gold-shimmer">TSh 0</span>
+      </div>
+      <button id="f-bag-wa" type="button" class="f-btn soc-wa w-full py-3.5 rounded-2xl font-bold text-sm" data-i18n="checkout">Checkout on WhatsApp</button>
+    </div>
+  </aside>
+
+  <div id="f-toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[160] px-5 py-3 rounded-2xl bg-gradient-to-r from-gold-600 to-gold-300 text-indigo-950 font-extrabold text-xs shadow-2xl opacity-0 pointer-events-none transition-all duration-300 translate-y-4"></div>
+
+  <!-- =====================================================================
+       EASY CONFIG: SWAP LOGO, SOCIALS & PERFUME CATALOG ANYTIME
+       ===================================================================== -->
+  <script>
+    const FETI_CONFIG = {
+      name: "BIASHARA ZA FETI PERFUME",
+      logoUrl: "", // Put custom logo image URL here anytime
+      whatsapp: "255700000000",
+      currency: "TSh",
+      socials: {
+        facebook: "https://facebook.com/biasharazafeti",
+        instagram: "https://instagram.com/biasharazafeti",
+        tiktok: "https://tiktok.com/@biasharazafeti",
+        x: "https://x.com/biasharazafeti"
+      }
+    };
+
+    const SCENTS = [
+      { id: 1, cat: "Extrait", price: 95000, name: { en: "Indigo Royal Extrait 100ml", sw: "Extrait ya Indigo 100ml" }, img: "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=85" },
+      { id: 2, cat: "Oud & Amber", price: 110000, name: { en: "Golden Oud Reserve", sw: "Oud ya Dhahabu" }, img: "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=800&q=85" },
+      { id: 3, cat: "Attar Oils", price: 38000, name: { en: "Saffron Attar Roll-On", sw: "Mafuta ya Attar" }, img: "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=800&q=85" },
+      { id: 4, cat: "Gift Sets", price: 145000, name: { en: "Dove Crest Trio Gift Box", sw: "Sanduku la Zawadi 3-Set" }, img: "https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?auto=format&fit=crop&w=800&q=85" },
+      { id: 5, cat: "Extrait", price: 88000, name: { en: "Velvet Iris & Musk", sw: "Harufu ya Iris & Musk" }, img: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=800&q=85" },
+      { id: 6, cat: "Body Mists", price: 46000, name: { en: "Midnight Neroli Body Mist", sw: "Body Mist ya Usiku" }, img: "https://images.unsplash.com/photo-1615634260167-c8cdede054de?auto=format&fit=crop&w=800&q=85" },
+      { id: 7, cat: "Oud & Amber", price: 102000, name: { en: "Smoked Amber Elixir", sw: "Elixir ya Amber" }, img: "https://images.unsplash.com/photo-1563170351-be82bc888aa4?auto=format&fit=crop&w=800&q=85" },
+      { id: 8, cat: "Gift Sets", price: 165000, name: { en: "Grand Atelier Collector Box", sw: "Box Kubwa ya Wakusanyaji" }, img: "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=800&q=85" }
+    ];
+
+    const VAULT_GALLERY = [
+      { title: "Indigo Flacon Study", img: "https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=850&q=85" },
+      { title: "Golden Atomizer Spray", img: "https://images.unsplash.com/photo-1587017536238-d992b13b7223?auto=format&fit=crop&w=850&q=85" },
+      { title: "Spiced Resin Tray", img: "https://images.unsplash.com/photo-1616949755610-886bbc06c9a4?auto=format&fit=crop&w=850&q=85" },
+      { title: "Evening Sillage Edit", img: "https://images.unsplash.com/photo-1557170334-a9632e77c6e4?auto=format&fit=crop&w=850&q=85" },
+      { title: "Crystal Cap Close-Up", img: "https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?auto=format&fit=crop&w=850&q=85" },
+      { title: "Bridal Scent Collection", img: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=850&q=85" }
+    ];
+
+    const TESTIMONIALS_DATA = [
+      { name: "Amina S.", quote: "Indigo Royal Extrait still projects on my scarf the next morning.", img: "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=650&q=80" },
+      { name: "Neema J.", quote: "Golden Oud Reserve smells rich, balanced, and zero synthetic harshness.", img: "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=650&q=80" },
+      { name: "Farida M.", quote: "The Dove Crest Trio Gift Box made the best anniversary gift.", img: "https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?auto=format&fit=crop&w=650&q=80" }
+    ];
+
+    const T = {
+      en: {
+        n_home: "Home", n_gallery: "Gallery", n_about: "About", n_test: "Testimonials", n_contact: "Contacts",
+        sw_lang: "Kiswahili / EN", sw_theme: "Dark / Light",
+        hero_badge: "✦ Indigo & Gold Parfumerie", hero_sub_h: "Perfume",
+        hero_p: "Extrait de parfum, attar oils, incense mists, luxury gift sets, and signature sillage crafted to linger.",
+        hero_cta: "Explore Fragrances ↓", hero_gal: "Gallery Vault →",
+        shelf_ey: "Olfactory Library", shelf_t: "Signature Perfumes & Sets",
+        bag_t: "Scent Bag", total: "Total", checkout: "Checkout on WhatsApp", empty: "Your bag is empty.", add: "+ Add to Bag",
+        wa_msg: "Hello Biashara za Feti Perfume! I'd like to order fragrances."
+      },
+      sw: {
+        n_home: "Nyumbani", n_gallery: "Picha", n_about: "Kuhusu Sisi", n_test: "Maoni", n_contact: "Mawasiliano",
+        sw_lang: "Switch English", sw_theme: "Giza / Mwanga",
+        hero_badge: "✦ Manukato ya Indigo na Dhahabu", hero_sub_h: "Perfume",
+        hero_p: "Manukato mazito ya Extrait, mafuta ya attar, misti na masanduku ya zawadi yanayodumu.",
+        hero_cta: "Tazama Manukato ↓", hero_gal: "Ghala la Picha →",
+        shelf_ey: "Orodha ya Harufu", shelf_t: "Perfume & Seti Maalum",
+        bag_t: "Kikapu cha Harufu", total: "Jumla", checkout: "Agiza WhatsApp", empty: "Kikapu ni kitupu.", add: "+ Weka",
+        wa_msg: "Habari Biashara za Feti Perfume! Ningependa kuagiza manukato."
+      }
+    };
+
+    let lang = "en", view = "home", cat = "All", bag = [];
+
+    function setRealm(r) { document.body.setAttribute("data-realm", r); toast(`✦ ${r.toUpperCase()}`); }
+
+    window.addEventListener("scroll", () => {
+      const d = document.documentElement;
+      document.getElementById("feti-progress").style.width = `${(d.scrollTop / (d.scrollHeight - d.clientHeight || 1)) * 100}%`;
+    });
+
+    window.addEventListener("load", () => {
+      document.getElementById("yr").textContent = new Date().getFullYear();
+      if (FETI_CONFIG.logoUrl) document.getElementById("feti-logo").innerHTML = `<img src="${FETI_CONFIG.logoUrl}" class="w-10 h-10 rounded-full object-cover border border-gold-300"/>`;
+      ["d-fb","h-fb","c-fb","f-fb"].forEach(id => { const el=document.getElementById(id); if(el) el.href=FETI_CONFIG.socials.facebook; });
+      ["d-ig","h-ig","c-ig","f-ig"].forEach(id => { const el=document.getElementById(id); if(el) el.href=FETI_CONFIG.socials.instagram; });
+      ["d-tt","h-tt","c-tt","f-tt"].forEach(id => { const el=document.getElementById(id); if(el) el.href=FETI_CONFIG.socials.tiktok; });
+      ["d-x","h-x","c-x","f-x"].forEach(id => { const el=document.getElementById(id); if(el) el.href=FETI_CONFIG.socials.x; });
+
+      setTimeout(() => document.getElementById("dove-preloader").classList.add("open"), 2550);
+      applyT(); renderVault(); renderTestimonials(); obsF();
+    });
+
+    function obsF() {
+      const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("shown"); io.unobserve(x.target); } }), { threshold: 0.12 });
+      document.querySelectorAll(".rev-rise,.rev-slide,.rev-zoom").forEach(el => io.observe(el));
+    }
+
+    function switchView(next) {
+      if (next === view) { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+      const wipe = document.getElementById("iris-wipe");
+      document.getElementById("iris-label").textContent = T[lang]["n_" + next] || next;
+      wipe.classList.add("active");
+      setTimeout(() => {
+        document.querySelectorAll(".f-view").forEach(v => v.classList.remove("active"));
+        document.getElementById("view-" + next)?.classList.add("active");
+        view = next;
+        window.scrollTo({ top: 0, behavior: "instant" });
+        wipe.classList.remove("active");
+        setTimeout(obsF, 140);
+      }, 480);
+    }
+
+    const fh = document.getElementById("f-ham-drawer"), fho = document.getElementById("f-ham-ov");
+    function closeFH() { fh.classList.add("translate-x-full"); fho.classList.add("hidden"); }
+    document.getElementById("f-ham-open").addEventListener("click", () => { fho.classList.remove("hidden"); fh.classList.remove("translate-x-full"); });
+    document.getElementById("f-ham-close").addEventListener("click", closeFH);
+    fho.addEventListener("click", closeFH);
+
+    function applyT() {
+      document.documentElement.lang = lang;
+      document.getElementById("f-lang").textContent = lang.toUpperCase();
+      document.querySelectorAll("[data-i18n]").forEach(el => { const k = el.getAttribute("data-i18n"); if (T[lang][k]) el.textContent = T[lang][k]; });
+      renderPills(); renderScents(); renderBag();
+    }
+    function toggleFLang() { lang = lang === "en" ? "sw" : "en"; applyT(); toast(lang === "sw" ? "Kiswahili" : "English"); }
+    function toggleFTheme() { document.documentElement.classList.toggle("dark"); }
+    document.getElementById("f-lang").addEventListener("click", toggleFLang);
+    document.getElementById("f-theme").addEventListener("click", toggleFTheme);
+
+    function renderPills() {
+      const cats = ["All", "Extrait", "Oud & Amber", "Attar Oils", "Gift Sets", "Body Mists"];
+      document.getElementById("f-pills").innerHTML = cats.map(c =>
+        `<button type="button" onclick="setSCat('${c}')" class="f-btn shrink-0 px-4 py-2 rounded-full text-xs font-bold border ${cat===c ? 'bg-gradient-to-r from-gold-600 to-gold-300 text-indigo-950 border-gold-300' : 'feti-glass'}">${c}</button>`
+      ).join("");
+    }
+    function setSCat(c) { cat = c; renderPills(); renderScents(); }
+
+    function renderScents() {
+      const list = SCENTS.filter(p => cat === "All" || p.cat === cat);
+      document.getElementById("f-grid").innerHTML = list.map(p => `
+        <article class="scent-card feti-glass rounded-3xl overflow-hidden flex flex-col">
+          <div class="relative aspect-[4/5] overflow-hidden bg-indigo-950">
+            <img src="${p.img}" alt="${p.name[lang]}" loading="lazy" class="w-full h-full object-cover"/>
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-indigo-950/85 text-gold-300 border border-gold-400/40 text-[10px] font-bold uppercase">${p.cat}</span>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+            <div>
+              <h3 class="font-display text-base leading-snug">${p.name[lang]}</h3>
+              <p class="font-bold gold-shimmer mt-1">${FETI_CONFIG.currency} ${p.price.toLocaleString()}</p>
+            </div>
+            <div class="grid grid-cols-5 gap-2">
+              <button type="button" onclick="addBag(${p.id})" class="f-btn col-span-4 py-2.5 rounded-xl bg-gradient-to-r from-gold-600 to-gold-300 text-indigo-950 font-extrabold text-xs">${T[lang].add}</button>
+              <button type="button" onclick="openFWA('Hello Biashara za Feti Perfume! ${p.name.en}')" class="f-btn soc-wa col-span-1 rounded-xl font-bold text-xs">WA</button>
+            </div>
+          </div>
+        </article>`).join("");
+    }
+
+    function renderVault() {
+      document.getElementById("f-gallery-grid").innerHTML = VAULT_GALLERY.map(g => `
+        <div class="scent-card relative h-80 rounded-3xl overflow-hidden border border-gold-400/50 cursor-pointer" onclick="openFWA('Hello Biashara za Feti Perfume! Inquiry: ${g.title}')">
+          <img src="${g.img}" alt="${g.title}" loading="lazy" class="w-full h-full object-cover"/>
+          <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-indigo-950/95 to-transparent">
+            <p class="font-display text-gold-200 text-base">${g.title}</p>
+          </div>
+        </div>`).join("");
+    }
+
+    function renderTestimonials() {
+      document.getElementById("f-test-grid").innerHTML = TESTIMONIALS_DATA.map(t => `
+        <div class="scent-card feti-glass rounded-3xl overflow-hidden flex flex-col">
+          <img src="${t.img}" alt="${t.name}" loading="lazy" class="w-full h-48 object-cover"/>
+          <div class="p-6 space-y-2">
+            <p class="text-gold-400 text-sm">★★★★★</p>
+            <p class="text-sm opacity-90">"${t.quote}"</p>
+            <p class="font-display text-sm gold-shimmer pt-1">— ${t.name}</p>
+          </div>
+        </div>`).join("");
+    }
+
+    function addBag(id) {
+      const p = SCENTS.find(x => x.id === id), ex = bag.find(x => x.id === id);
+      if (ex) ex.qty++; else bag.push({ ...p, qty: 1 });
+      renderBag(); toast(`✦ ${p.name[lang]}`);
+    }
+    function chQ(id, d) {
+      const it = bag.find(x => x.id === id); if (!it) return;
+      it.qty += d; if (it.qty <= 0) bag = bag.filter(x => x.id !== id);
+      renderBag();
+    }
+    function renderBag() {
+      document.getElementById("f-bag-count").textContent = bag.reduce((s, x) => s + x.qty, 0);
+      document.getElementById("f-bag-total").textContent = `${FETI_CONFIG.currency} ${bag.reduce((s, x) => s + x.price * x.qty, 0).toLocaleString()}`;
+      const el = document.getElementById("f-bag-list");
+      if (!bag.length) { el.innerHTML = `<p class="text-center py-10 opacity-70 text-sm">${T[lang].empty}</p>`; return; }
+      el.innerHTML = bag.map(i => `
+        <div class="feti-glass rounded-2xl p-3 flex gap-3 items-center">
+          <img src="${i.img}" class="w-14 h-16 object-cover rounded-xl"/>
+          <div class="flex-1 min-w-0">
+            <p class="font-display text-xs truncate">${i.name[lang]}</p>
+            <p class="text-xs font-bold gold-shimmer">${FETI_CONFIG.currency} ${i.price.toLocaleString()}</p>
+            <div class="flex items-center gap-2 mt-1">
+              <button type="button" onclick="chQ(${i.id},-1)" class="w-6 h-6 rounded-lg border border-gold-400/50 text-xs font-bold">−</button>
+              <span class="text-xs font-bold">${i.qty}</span>
+              <button type="button" onclick="chQ(${i.id},1)" class="w-6 h-6 rounded-lg bg-gold-400 text-indigo-950 text-xs font-bold">+</button>
+            </div>
+          </div>
+        </div>`).join("");
+    }
+    const bd = document.getElementById("f-bag-drawer"), bo = document.getElementById("f-bag-ov");
+    document.getElementById("f-bag-open").addEventListener("click", () => { bo.classList.remove("hidden"); bd.classList.remove("translate-x-full"); });
+    document.getElementById("f-bag-close").addEventListener("click", () => { bo.classList.add("hidden"); bd.classList.add("translate-x-full"); });
+    bo.addEventListener("click", () => { bo.classList.add("hidden"); bd.classList.add("translate-x-full"); });
+    document.getElementById("f-bag-wa").addEventListener("click", () => {
+      if (!bag.length) return toast(T[lang].empty);
+      const txt = bag.map(i => `• ${i.name[lang]} x${i.qty} = ${FETI_CONFIG.currency} ${(i.price*i.qty).toLocaleString()}`).join("\n");
+      openFWA(`Hello ${FETI_CONFIG.name}!\n\n${txt}`);
+    });
+
+    function openFWA(msg) { window.open(`https://wa.me/${FETI_CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer"); }
+    function toast(msg) {
+      const t = document.getElementById("f-toast");
+      t.textContent = msg; t.classList.remove("opacity-0","translate-y-4"); t.classList.add("opacity-100","translate-y-0");
+      clearTimeout(window.__ft); window.__ft = setTimeout(() => { t.classList.add("opacity-0","translate-y-4"); t.classList.remove("opacity-100","translate-y-0"); }, 2100);
+    }
+  </script>
+</body>
+</html>
